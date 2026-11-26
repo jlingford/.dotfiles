@@ -1,133 +1,68 @@
-# Run this with:
-# open ~/.chimera/chimrc.cxc
+# ~/.chimera/chimrc.cxc
+# Run at startup via Favorites -> Settings -> Startup:
+#     open ~/.chimera/chimrc.cxc
+#
+# IMPORTANT: at startup NO model exists yet, so any command that touches
+# atoms, cartoons, colours or ligands silently does nothing here.  All of that
+# lives in the "restyle" alias below, which autostyle.py runs automatically
+# every time a structure is opened.
 
-# basic settings
+############################################################
+# 1. Global settings (no model needed - safe at startup)
+############################################################
+
 ui mousemode right select
+
 # set bgCol white
 set bgCol #1e1e2e
 
 # lighting soft, but clean (no smudges)
 lighting soft
-# lighting multishadow 512 # WARN: multishadow 512 creates laggy UI
+# lighting multishadow 512   # WARN: multishadow 512 creates laggy UI
 
-# silhouttes
+# silhouettes
 set sil t
 graphics sil width 1
 # make selection outline black
 graphics sel width 3 col black
 
 
-# hide side chains, but keep ligands/cofactors visible
-sel protein
-style sel stick
-col sel byhet
-hide sel a,s
-show sel c
+############################################################
+# 2. Model styling - everything that needs a structure
+############################################################
 
-sel protein; style sel stick; col sel byhet; hide sel a,s; show sel c;
+# NOTE: must stay on ONE line; an alias body cannot be wrapped.
+alias restyle lighting soft; sel protein; style sel stick; col sel byhet; hide sel a,s; show sel c; col seq polymers target acs palette #89b4fa:#b4befe:#cdd6f4:#f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec; car style helix width 2.4 thickness 1; car style strand width 2.4 thickness 1; car style arrowScale 1.5; car style coil thickness 0.8; hide H; hide solvent; sel @Ni,Fe,Mg; show sel a; style sel sphere; sel :cys; show sel a; col sel byhet; sel pbonds; col sel black; show :SF4; sel @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; sel ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel; sel :HOH; hide sel a; select clear
+buttonpanel Shortcuts add restyle command restyle row 0
 
-# color chains sequentially (looks better than the default color bychain option)
-# col seq chains target acs palette Pastel1-4
-# col seq chains target acs palette #f5e0dc:#f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec:#89b4fa:#b4befe:#cdd6f4
-# col seq polymers target acs palette #f38ba8:#f9e2af:#fab387:#f5c2e7
-# col seq polymers target acs palette #cba6f7:#eba0ac:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec:#89b4fa:#b4befe:#cdd6f4:#fab387:#f38ba8
-# col seq chains target acs palette #f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec:#89b4fa:#b4befe:#cdd6f4
-# col seq polymers target acs palette #f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec:#89b4fa:#b4befe:#cdd6f4
-col seq polymers target acs palette #89b4fa:#b4befe:#cdd6f4:#f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec
-# col seq polymers target acs palette #89b4fa:#b4befe:#cdd6f4:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec
-# col seq polymers target acs palette #dce0e8:#e6e9ef:#ccd0da:#bcc0cc:#acb0be:#9ca0b0:#8c8fa1:#7c7f93:#6c6f85:#5c5f77:#4c4f69
-# col seq polymers target acs palette #e6e9ef:#ccd0da:#bcc0cc:#acb0be:#9ca0b0:#8c8fa1:#7c7f93:#6c6f85:#5c5f77:#4c4f69
-# col seq polymers target acs palette #dce0e8:#4c4f69
-# col seq polymers target acs palette #009392:#39b185:#9ccb86:#e9e29c:#eeb479:#e88471:#cf597e
-# col seq structures target acs palette #009392:#39b185:#9ccb86:#e9e29c:#eeb479:#e88471:#cf597e
-# col seq chains target acs palette #009392:#39b185:#9ccb86:#e9e29c:#eeb479:#e88471
-# col seq chains target acs palette #d2fbd4:#a5dbc2:#7bbcb0:#559c9e:#3a7c89:#235d72
-# col seq polymers target acs palette #008080:#70a494:#b4c8a8:#f6edbd:#edbb8a:#de8a5a:#ca562c
-# col seq polymers target acs palette #3d5941:#778868:#b5b991:#f6edbd:#edbb8a:#de8a5a:#ca562c
-# col seq polymers target acs palette #009392:#72aaa1:#b1c7b3:#f1eac8:#e5b9ad:#d98994:#d0587e
-# Sunset
-# col seq polymers target acs palette #f3e79b:#fac484:#f8a07e:#eb7f86:#ce6693:#a059a0:#5c53a5
-# Magenta
-# #ffc6c4:#f4a3a8:#e38191:#cc607d:#ad466c:#8b3058:#672044
-# #fcde9c:#faa476:#f0746e:#e34f6f:#dc3977:#b9257a:#7c1d6f
-# BluYl
-# #f7feae:#b7e6a5:#7ccba2:#46aea0:#089099:#00718b:#045275
-# DarkMint
-# #d2fbd4:#a5dbc2:#7bbcb0:#559c9e:#3a7c89:#235d72:#123f5a
-# Burg
-# #ffc6c4:#f4a3a8:#e38191:#cc607d:#ad466c:#8b3058:#672044
-# #c4e6c3:#96d2a4:#6dbc90:#4da284:#36877a:#266b6e:#1d4f60
-# RosePineDawn
-# #b4637a:#ea9d34:#d7827e:#286983:#56949f:#907aa9
-# Tab20
-# #1f77b4:#aec7e8:#ff7f0e:#ffbb78:#2ca02c:#98df8a:#d62728:#ff9896:#9467bd:#c5b0d5:#8c564b:#c49c94:#e377c2:#f7b6d2:#7f7f7f:#c7c7c7:#bcbd22:#dbdb8d:#17becf
+# Hook it up: run "restyle" automatically whenever a structure is opened.
+runscript /home/james/.chimera/autostyle.py
 
-### plddt colours
-# color bfactor palette '0,#c53233:50,#f4c2aa:70,#7ea1f9:90,#3b4dc1'
-# baker like plddt colors
-# color bfactor palette '0,#f3e79b:50,#f8a07e:70,#ce6693:90,#5c53a5'
 
-# make cute cartoon style
-# car style helix width 2.5 thickness 1; car style strand width 2.5 thickness 1; car style arrowScale 1.5; car style coil thickness 0.9
-car style helix width 2.4 thickness 1; car style strand width 2.4 thickness 1; car style arrowScale 1.5; car style coil thickness 0.8
+############################################################
+# 3. Aliases / buttons
+############################################################
 
-# default cartoon style
-# cartoon style modeh def arrows t arrowshelix f arrowscale 2 wid 2 thick 0.4 sides 12 div 20
-
-# chunky side chain look
-# size stickRadius 0.4
-
-# make cylinders/stubs cartoon style
-# cartoon style modeh def arrows t arrowshelix f arrowscale 2 wid 2 thick 0.4 sides 12 div 20
-# cartoon style protein modeh tube rad 2 sides 24 thick 0.6
-
-## style nucleotide ligands with a ring fill
-#nucleotides sel fill
-#trans sel 20 target f
-
-# hide hydrogens
-hide H
-
-# hide solvent
-hide solvent
-
-# hydrogenase specific settings
-sel @Ni,Fe,Mg; show sel a; style sel sphere; sel :cys; show sel a; col sel byhet; sel pbonds; col sel black; show :SF4; sel @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; select clear;
-# sel :cys; show sel a; col sel byhet; sel pbonds; col sel black; show :SF4; sel @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; select clear;
-
-# style ligands/cofactors as ball and stick
-sel ~protein; show sel a; style sel sphere; col sel byel
-
-# # style ligands/cofactors as cute chunky spheres (pymol like look for cofactors)
-sel ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel
-sel :HOH; hide sel a
-
-# keep as final command:
-select clear
-
-# bring up mseries slider
-mseries slider #1-200
-
-######### Aliases ##########
-
-# default look
+# stock ChimeraX look
 alias default cartoon style modeh def arrows t arrowshelix f arrowscale 2 wid 2 thick 0.4 sides 12 div 20;
 buttonpanel Shortcuts add default command "default" row 0
 
-# cute chunky look
+# cute chunky cartoons only
 alias cute_style car style helix width 2.4 thickness 1; car style strand width 2.4 thickness 1; car style arrowScale 1.5; car style coil thickness 0.8;
 buttonpanel Shortcuts add cute_style command "cute_style" row 0
 
-# create aliases and buttons, stolen from Martin Pacesa lab page
+# Martin Pacesa lab style
 alias pacesa_style set bgcol white; graphics sil t; graphics sil width 2; lighting soft; lighting multishadow 512; car style helix width 2.5 thickness 1; car style strand width 2.5 thickness 1; car style arrowScale 1.5; car style coil thickness 0.9; sel @Ni,Fe,Mg; show sel a; style sel sphere; sel :cys; show sel a; col sel byhet; sel pbonds; col sel black; show :SF4; sel @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; select clear; sel ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel; hide H; hide solvent; sel clear;
 buttonpanel Shortcuts add pacesa_style command "pacesa_style" row 1
 
 alias clean_light lighting soft; lighting multishadow 512
 # buttonpanel Shortcuts add clean_light command "clean_light" row 0
 
-# plddt colours
+# pLDDT colours
 alias plddt color bfactor palette '0,#c53233:50,#f4c2aa:70,#7ea1f9:90,#3b4dc1'
 buttonpanel Shortcuts add plddt command "plddt" row 1
+# baker-like pLDDT colours
+alias plddt_baker color bfactor palette '0,#f3e79b:50,#f8a07e:70,#ce6693:90,#5c53a5'
 
 # rainbow palette
 alias color_nc rainbow palette "#1f449c:#3d65A6:#7CA1cc:#a8b6cc:#eebab4:#e57a77:#f05039"
@@ -137,30 +72,46 @@ alias color_nc rainbow palette "#1f449c:#3d65A6:#7CA1cc:#a8b6cc:#eebab4:#e57a77:
 alias color_bc surface #1-1000/A; color #1-1000/A #439089; show #1-1000/B atoms; color #1-1000/B #E18797; color #1-1000/B byhetero; cartoon style width 2.2 thick 0.6
 # buttonpanel Shortcuts add colorbc command color_bc row 1
 
-# save quick image
+# save quick image / movie
 alias quicksave_png runscript /home/james/.chimera/quicksave.py
-buttonpanel Shortcuts add save_image command quicksave_png row 2
+buttonpanel Shortcuts add save_png command "quicksave_png" row 2
 
-# save quick movie
+alias quicksave_ligand_pngs runscript /home/james/.chimera/save_protein_and_ligand_pngs.py
+buttonpanel Shortcuts add save_ligands command "quicksave_ligand_pngs" row 1
+
 alias rock_movie runscript /home/james/.chimera/rockmovie.py
-buttonpanel Shortcuts add rock_movie command rock_movie row 2
+buttonpanel Shortcuts add rock_movie command "rock_movie" row 2
 
 # colour chains by fave palette
 alias col_chains col seq polymers target acs palette #89b4fa:#b4befe:#cdd6f4:#f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec
-buttonpanel Shortcuts add col_chains command col_chains row 3
+buttonpanel Shortcuts add col_chains command "col_chains" row 3
 
-# reset session
-# cute hydrogenase style
-alias reset_cute lighting soft; sel protein; style sel stick; col sel byhet; hide sel a,s; show sel c; car style helix width 2.4 thickness 1; car style strand width 2.4 thickness 1; car style arrowScale 1.5; car style coil thickness 0.8; hide H; hide solvent; sel @Ni,Fe,Mg; show sel a; style sel sphere; sel :cys; show sel a; col sel byhet; sel pbonds; col sel black; show :SF4; sel @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; select clear; sel ~protein; show sel a; style sel sphere; col sel byel; sel ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel; sel :HOH; hide sel a; sel clear;
-buttonpanel Shortcuts add reset_cute command reset_cute row 3
-# alias chimrc open /home/james/.chimera/chimrc.cxc
-# buttonpanel Shortcuts add chimrc command chimrc row 3
+# model series slider (needs models, so make it a button, not a startup command)
+alias mslider mseries slider #1-200
+buttonpanel Shortcuts add mslider command mslider row 3
+
+alias chimrc open /home/james/.chimera/chimrc.cxc
+buttonpanel Shortcuts add chimrc command chimrc row 3
 
 
-# alias rotation_movie movie record supersample 3; turn y -0.5 720; wait 720; movie stop; movie encode /home/james/Pictures/ChimeraX/movie.mp4 quality highest framerate 60
-# alias rotation_movie movie record supersample 3; rock; wait 136; movie stop; movie encode /home/james/Pictures/ChimeraX/movie.mp4; stop
-# buttonpanel Shortcuts add rotation_movie command "rotation_movie" row 1
-
-# alias save_image save /home/james/Pictures/ChimeraX/image.png pixelSize 0.04 transparentB t supersample 5
-# buttonpanel Shortcuts add save_image command "quicksave_png" row 1
-
+############################################################
+# 4. Palette library (reference only)
+############################################################
+# Catppuccin latte greys
+# #dce0e8:#e6e9ef:#ccd0da:#bcc0cc:#acb0be:#9ca0b0:#8c8fa1:#7c7f93:#6c6f85:#5c5f77:#4c4f69
+# Temps / Geyser / Earth
+# #009392:#39b185:#9ccb86:#e9e29c:#eeb479:#e88471:#cf597e
+# #008080:#70a494:#b4c8a8:#f6edbd:#edbb8a:#de8a5a:#ca562c
+# #3d5941:#778868:#b5b991:#f6edbd:#edbb8a:#de8a5a:#ca562c
+# Sunset / Magenta / Burg
+# #f3e79b:#fac484:#f8a07e:#eb7f86:#ce6693:#a059a0:#5c53a5
+# #ffc6c4:#f4a3a8:#e38191:#cc607d:#ad466c:#8b3058:#672044
+# #fcde9c:#faa476:#f0746e:#e34f6f:#dc3977:#b9257a:#7c1d6f
+# BluYl / DarkMint / Emrld
+# #f7feae:#b7e6a5:#7ccba2:#46aea0:#089099:#00718b:#045275
+# #d2fbd4:#a5dbc2:#7bbcb0:#559c9e:#3a7c89:#235d72:#123f5a
+# #c4e6c3:#96d2a4:#6dbc90:#4da284:#36877a:#266b6e:#1d4f60
+# Rose Pine Dawn
+# #b4637a:#ea9d34:#d7827e:#286983:#56949f:#907aa9
+# Tab20
+# #1f77b4:#aec7e8:#ff7f0e:#ffbb78:#2ca02c:#98df8a:#d62728:#ff9896:#9467bd:#c5b0d5:#8c564b:#c49c94:#e377c2:#f7b6d2:#7f7f7f:#c7c7c7:#bcbd22:#dbdb8d:#17becf
