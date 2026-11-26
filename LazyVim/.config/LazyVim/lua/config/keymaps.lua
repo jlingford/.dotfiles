@@ -77,6 +77,9 @@ end
 -- if you only want these mappings for toggle term use term://*toggleterm#* instead
 vim.cmd("autocmd! TermOpen term://*toggleterm#* lua set_terminal_keymaps()")
 
+-- new digraphs
+vim.cmd("digraph eq 8652")
+
 -- Keymap graveyard: not needed in LazyVim, but kept for reference
 
 -- -- -- autocomplete brackets and quotes
