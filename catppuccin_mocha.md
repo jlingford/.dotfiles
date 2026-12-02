@@ -46,6 +46,7 @@
 ⋅
 ≈
 ⇌
+ΔG°′
 
 ## Great terms
 
@@ -54,3 +55,4 @@ pronounced (larger)
 previous research demonstrated
 nanowires
 anaplerotic reaction
+progenitor/s
