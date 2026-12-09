@@ -59,7 +59,8 @@ alias clean_light lighting soft; lighting multishadow 512
 # buttonpanel Shortcuts add clean_light command "clean_light" row 0
 
 # pLDDT colours
-alias plddt color bfactor palette '0,#c53233:50,#f4c2aa:70,#7ea1f9:90,#3b4dc1'
+# alias plddt color bfactor palette '0,#c53233:50,#f4c2aa:70,#7ea1f9:90,#3b4dc1'
+alias plddt color bfactor palette '0,#fb7b45:50,#fbd814:70,#7ea1f9:90,#3b4dc1'
 buttonpanel Shortcuts add plddt command "plddt" row 1
 # baker-like pLDDT colours
 alias plddt_baker color bfactor palette '0,#f3e79b:50,#f8a07e:70,#ce6693:90,#5c53a5'
