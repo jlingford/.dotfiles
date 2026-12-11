@@ -1,6 +1,6 @@
 return {
   "SUSTech-data/neopyter",
-  enabled = true,
+  enabled = false,
   event = "VeryLazy",
   dependencies = {
     "nvim-lua/plenary.nvim",
