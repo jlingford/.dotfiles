@@ -2,35 +2,42 @@
 #
 # Startup commands in ChimeraX run before any structure exists, so anything
 # that touches atoms/cartoons does nothing at startup.  This script watches for
-# models being opened and runs the "restyle" alias (defined in chimrc.cxc)
-# once per open, on the next frame.
+# models being opened and runs the "restyle" alias (defined in chimrc.cxc) on
+# ONLY the newly opened structures, once per open, on the next frame.
+# Structures that were already open are left untouched.
 #
 # Loaded from chimrc.cxc with:   runscript ~/.chimera/autostyle.py
 
-from chimerax.core.commands import run
+from chimerax.core.commands import run, concise_model_spec
 from chimerax.core.models import ADD_MODELS
 from chimerax.core.triggerset import DEREGISTER
 
-STYLE_COMMAND = "restyle"   # the alias in chimrc.cxc holding all model styling
+STYLE_COMMAND = "restyle"   # alias in chimrc.cxc; called as "restyle <spec>"
 
-_state = {"busy": False, "restoring": False, "queued": False}
+_state = {"busy": False, "restoring": False, "queued": False, "pending": []}
 
 
 def _apply(ses):
+    models = [m for m in _state["pending"] if not m.deleted]
+    _state["pending"] = []
+    _state["queued"] = False
+    if not models:
+        return
+    spec = concise_model_spec(ses, models)
     _state["busy"] = True
     try:
-        run(ses, STYLE_COMMAND, log=False)
+        run(ses, "%s %s" % (STYLE_COMMAND, spec), log=False)
     except Exception as e:
-        ses.logger.warning("autostyle: %s failed: %s" % (STYLE_COMMAND, e))
+        ses.logger.warning("autostyle: %s %s failed: %s" % (STYLE_COMMAND, spec, e))
     finally:
         _state["busy"] = False
-        _state["queued"] = False
 
 
-def _queue(ses):
+def _queue(ses, models):
     # Styling is deferred to the next frame so that it happens after the open
     # command has finished building the model (and so that opening 5 files in
     # one command only styles once).
+    _state["pending"].extend(models)
     if _state["queued"]:
         return
     _state["queued"] = True
@@ -49,9 +56,9 @@ def _on_add_models(trigger_name, models, *, ses=session):
     if _state["busy"] or _state["restoring"]:
         return
     from chimerax.atomic import AtomicStructure
-    if not any(isinstance(m, AtomicStructure) for m in models):
-        return               # ignore surfaces, maps, volumes, etc.
-    _queue(ses)
+    new = [m for m in models if isinstance(m, AtomicStructure)]
+    if new:                  # ignore surfaces, maps, volumes, etc.
+        _queue(ses, new)
 
 
 def _restore_begin(*args):
@@ -71,7 +78,8 @@ session._autostyle_handlers = [
 
 # If something is already open (e.g. chimrc opened after a structure), style it.
 from chimerax.atomic import AtomicStructure
-if session.models.list(type=AtomicStructure):
-    _queue(session)
+_existing = session.models.list(type=AtomicStructure)
+if _existing:
+    _queue(session, _existing)
 
-session.logger.info("autostyle: will run '%s' when structures are opened" % STYLE_COMMAND)
+session.logger.info("autostyle: will run '%s <new models>' when structures are opened" % STYLE_COMMAND)

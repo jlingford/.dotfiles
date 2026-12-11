@@ -23,7 +23,7 @@ fname1 = outdir / f"{stamp}_layer1{suffix}.png"
 fname2 = outdir / f"{stamp}_layer2{suffix}.png"
 
 # lower pixelSize = higher res; 0.02 very high, 0.1 quick saves
-pixelsize = 0.04
+pixelsize = 0.05
 save_opts = f"pixelSize {pixelsize} transparentBackground true supersample 5"
 
 # --- snapshot the state we're about to change ---
