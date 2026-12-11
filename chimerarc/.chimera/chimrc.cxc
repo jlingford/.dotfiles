@@ -40,7 +40,7 @@ graphics sel width 3 col black
 #   1. metals/ions + Fe-S clusters as spheres, coordinating Cys shown, black pbonds
 #   2. everything non-protein as chunky spheres (water hidden again)
 #   3. per-ligand overrides (thick sticks + ring fill) - last, so they win.  Add more ligands here.
-alias ligstyle sel $* & @Ni,Fe,Mg; show sel a; style sel sphere; sel $* & :cys; show sel a; col sel byhet; sel $* & pbonds; col sel black; show $* & :SF4; sel $* & @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; sel $* & ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel; sel $* & :HOH; hide sel a; sel $* & :HEC,HEM,FAD,FMN,NAD,NDP,MGD,2MD,DCQ,MQ9; style sel stick; size sel stickRadius 0.4; style sel ringFill thin; col sel white target f; trans sel 50 target f; sel sel & @Fe; style sel sphere; size sel atomRadius 1.0; select clear
+alias ligstyle sel $* & @Ni,Fe,Mg; show sel a; style sel sphere; sel $* & :cys; show sel a; col sel byhet; sel $* & pbonds; col sel black; show $* & :SF4; sel $* & @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; sel $* & ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel; sel $* & :HOH; hide sel a; sel $* & :HEC,HEM,FAD,FMN,NAD,NDP,MGD,2MD,T7R,DCQ,MQ9; style sel stick; size sel stickRadius 0.4; style sel ringFill thin; col sel white target f; trans sel 50 target f; sel sel & @Fe; style sel sphere; size sel atomRadius 1.0; select clear
 buttonpanel Shortcuts add ligstyle command "ligstyle #1-1000" row 2
 
 # Plain ChimeraX ball-and-stick for ALL ligands/cofactors/ions/Fe-S clusters (used by
@@ -107,7 +107,7 @@ alias quicksave_ligand_pngs runscript /home/james/.chimera/save_protein_and_liga
 buttonpanel Shortcuts add save_ligands command "quicksave_ligand_pngs" row 1
 
 alias rock_movie runscript /home/james/.chimera/rockmovie.py
-buttonpanel Shortcuts add rock_movie command "rock_movie" row 2
+buttonpanel Shortcuts add rock_movie command "rock_movie" row 4
 
 # colour chains by fave palette
 alias col_chains col seq polymers target acs palette #89b4fa:#b4befe:#cdd6f4:#f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec
