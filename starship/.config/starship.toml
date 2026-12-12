@@ -1,5 +1,6 @@
 format = """
 $os\
+$username$hostname\
 $custom$directory\
 [\uE0B0](fg:bar_two bg:bar_three)\
 $git_branch\
@@ -54,29 +55,16 @@ text_three = '#a6adc8'
 # use this instead
 [palettes.theme_cat]
 bar_one = '##b4befe'
-# bar_two = '#89b4fa'
-# bar_two = "#fab387"
-# bar_two = '#94e2d5'
-# bar_two = '#cba6f7'
-# bar_two = '#b4befe'
-# bar_two = '#7f849c'
-# bar_two = "#181825"
-# bar_two = "#11111b"
 bar_two = "#1e1e2e"
 bar_three = "#1e1e2e"
 bar_four = "#1e1e2e"
-# bar_three = '#394260'
-# bar_four = '#212736'
 bar_five = '#1D2230'
 text_one = '#090C0C'
-# text_two = '#181825'
 text_two = '#89b4fa'
-# text_two = "#cba6f7"
-# text_two = "#cdd6f4"
 text_three = "#b4befe"
-# text_three = '#a6adc8'
 text_four = '#f38ba8'
 text_five = '#94e2d5'
+sapphire = '#74c7ec'
 
 [palettes.catppuccin_mocha]
 rosewater = "#f5e0dc"
@@ -153,6 +141,20 @@ SUSE = ''
 Ubuntu = ''
 Unknown = ''
 Windows = ''
+
+# only appears over ssh
+[username]
+style_user = "bold blue"
+style_root = "bold red"
+format = "[\\[ ](bold blue)[$user]($style)"
+disabled = false
+show_always = false
+
+[hostname]
+ssh_only = true
+style = "bold sapphire"
+format = "[@](bold blue)[$hostname]($style)[ \\] ](bold blue)"
+disabled = false
 
 [directory]
 truncation_length = 0
