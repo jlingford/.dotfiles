@@ -1,5 +1,6 @@
 format = """
 $os\
+$username$hostname\
 $custom$directory\
 [\uE0B0](fg:bar_two bg:bar_three)\
 $git_branch\
@@ -153,6 +154,20 @@ SUSE = ''
 Ubuntu = ''
 Unknown = ''
 Windows = ''
+
+[username]
+style_user = "bold yellow"
+style_root = "bold red"
+# Opening bracket and leading space live inside the username module
+format = "\\[ [$user]($style)"
+disabled = false
+show_always = false            # Only shows when connected via SSH or logged in as root
+
+[hostname]
+ssh_only = true # Only shows when connected via SSH
+# The '@' symbol, closing bracket, and trailing space live inside the hostname module
+format = "@[$hostname](bold green) \\] "
+disabled = false
 
 [directory]
 truncation_length = 0
