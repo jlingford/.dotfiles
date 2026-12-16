@@ -1,0 +1,144 @@
+# ~/.chimera/chimrc.cxc
+# Run at startup via Favorites -> Settings -> Startup:
+#     open ~/.chimera/chimrc.cxc
+#
+# IMPORTANT: at startup NO model exists yet, so any command that touches
+# atoms, cartoons, colours or ligands silently does nothing here.  All of that
+# lives in the "restyle" alias below, which autostyle.py runs automatically
+# every time a structure is opened.
+
+############################################################
+# 1. Global settings (no model needed - safe at startup)
+############################################################
+
+ui mousemode right select
+
+# set bgCol white
+set bgCol #1e1e2e
+
+# lighting soft, but clean (no smudges)
+lighting soft
+# lighting multishadow 512   # WARN: multishadow 512 creates laggy UI
+
+# silhouettes
+set sil t
+graphics sil width 1
+# make selection outline black
+graphics sel width 3 col black
+
+
+############################################################
+# 2. Model styling - everything that needs a structure
+############################################################
+
+# Both aliases take a model spec ($*) and only touch those models, e.g.
+#     restyle #3        ligstyle #2-4        restyle #1-1000  (= everything)
+# autostyle.py calls "restyle <new models>" so older structures are left alone.
+
+# Ligand/cofactor styling, called at the end of "restyle" (and by cute_style/tube_style).
+# Order matters:
+#   1. metals/ions + Fe-S clusters as spheres, coordinating Cys shown, black pbonds
+#   2. everything non-protein as chunky spheres (water hidden again)
+#   3. per-ligand overrides (thick sticks + ring fill) - last, so they win.  Add more ligands here.
+alias ligstyle sel $* & @Ni,Fe,Mg; show sel a; style sel sphere; sel $* & :cys; show sel a; col sel byhet; sel $* & pbonds; col sel black; show $* & :SF4; sel $* & @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; sel $* & ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel; sel $* & :HOH; hide sel a; sel $* & :HEC,HEM,FAD,FMN,NAD,NDP,MGD,2MD,T7R,DCQ,MQ9; style sel stick; size sel stickRadius 0.4; style sel ringFill thin; col sel white target f; trans sel 50 target f; sel sel & @Fe; style sel sphere; size sel atomRadius 1.0; select clear
+buttonpanel Shortcuts add ligstyle command "ligstyle #1-1000" row 2
+
+# Plain ChimeraX ball-and-stick for ALL ligands/cofactors/ions/Fe-S clusters (used by
+# default_style).  Undoes ligstyle: default radii, stickRadius 0.2, no ring fill.
+alias ligstyle_default sel $* & ~protein & ~solvent; show sel a; style sel ball; size sel atomRadius default; size sel stickRadius 0.2; style sel ringFill off; trans sel 0 target f; col sel byel; sel @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; hide $* & solvent; select clear
+buttonpanel Shortcuts add ligstyle_default command "ligstyle_default #1-1000" row 2
+
+# NOTE: must stay on ONE line; an alias body cannot be wrapped.
+alias restyle lighting soft; sel $* & protein; style sel stick; col sel byhet; hide sel a,s; show sel c; col seq $* polymers target acs palette #89b4fa:#b4befe:#cdd6f4:#f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec; car style $* & helix width 2.4 thickness 1; car style $* & strand width 2.4 thickness 1; car style $* arrowScale 1.5; car style $* & coil thickness 0.8; hide $* & H; hide $* & solvent; ligstyle $*; select clear
+buttonpanel Shortcuts add restyle command "restyle #1-1000" row 0
+
+# Hook it up: run "restyle" automatically whenever a structure is opened.
+runscript /home/james/.chimera/autostyle.py
+
+
+############################################################
+# 3. Aliases / buttons
+############################################################
+
+# run startup cogcol with an alias
+alias cogstart open /home/james/Documents/chimerax_scripts/cog_colour.py
+
+# These three act on ALL open models.
+
+# stock ChimeraX look: default cartoons + ligstyle_default (plain ball-and-stick ligands)
+alias default_style cartoon style modeh def arrows t arrowshelix f arrowscale 2 wid 2 thick 0.4 sides 12 div 20; ligstyle_default #1-1000
+buttonpanel Shortcuts add default_style command "default_style" row 0
+
+# cute chunky cartoons + ligstyle. "modeh default" first so it also undoes tube_style.
+alias cute_style car style modeh default arrows t arrowshelix f; car style helix width 2.4 thickness 1; car style strand width 2.4 thickness 1; car style arrowScale 1.5; car style coil thickness 0.8; ligstyle #1-1000
+buttonpanel Shortcuts add cute_style command "cute_style" row 0
+
+# cute_style, but with helices drawn as tubes
+alias tube_style cute_style; car style protein modeh tube rad 2 sides 24
+buttonpanel Shortcuts add tube_style command "tube_style" row 4
+
+# Martin Pacesa lab style
+alias pacesa_style set bgcol white; graphics sil t; graphics sil width 2; lighting soft; lighting multishadow 512; car style helix width 2.5 thickness 1; car style strand width 2.5 thickness 1; car style arrowScale 1.5; car style coil thickness 0.9; sel @Ni,Fe,Mg; show sel a; style sel sphere; sel :cys; show sel a; col sel byhet; sel pbonds; col sel black; show :SF4; sel @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; select clear; sel ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel; hide H; hide solvent; sel clear;
+buttonpanel Shortcuts add pacesa_style command "pacesa_style" row 1
+
+alias clean_light lighting soft; lighting multishadow 512
+# buttonpanel Shortcuts add clean_light command "clean_light" row 0
+
+# pLDDT colours
+# alias plddt color bfactor palette '0,#c53233:50,#f4c2aa:70,#7ea1f9:90,#3b4dc1'
+alias plddt color bfactor palette '0,#fb7b45:50,#fbd814:70,#7ea1f9:90,#3b4dc1'
+buttonpanel Shortcuts add plddt command "plddt" row 1
+# baker-like pLDDT colours
+alias plddt_baker color bfactor palette '0,#f3e79b:50,#f8a07e:70,#ce6693:90,#5c53a5'
+
+# rainbow palette
+alias color_nc rainbow palette "#1f449c:#3d65A6:#7CA1cc:#a8b6cc:#eebab4:#e57a77:#f05039"
+# buttonpanel Shortcuts add colornc command "color_nc" row 1
+
+# pacesa style colouring
+alias color_bc surface #1-1000/A; color #1-1000/A #439089; show #1-1000/B atoms; color #1-1000/B #E18797; color #1-1000/B byhetero; cartoon style width 2.2 thick 0.6
+# buttonpanel Shortcuts add colorbc command color_bc row 1
+
+# save quick image / movie
+alias quicksave_png runscript /home/james/.chimera/quicksave.py
+buttonpanel Shortcuts add save_png command "quicksave_png" row 2
+
+alias quicksave_ligand_pngs runscript /home/james/.chimera/save_protein_and_ligand_pngs.py
+buttonpanel Shortcuts add save_ligands command "quicksave_ligand_pngs" row 1
+
+alias rock_movie runscript /home/james/.chimera/rockmovie.py
+buttonpanel Shortcuts add rock_movie command "rock_movie" row 4
+
+# colour chains by fave palette
+alias col_chains col seq polymers target acs palette #89b4fa:#b4befe:#cdd6f4:#f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec
+buttonpanel Shortcuts add col_chains command "col_chains" row 3
+
+# model series slider (needs models, so make it a button, not a startup command)
+alias mslider mseries slider #1-200
+buttonpanel Shortcuts add mslider command mslider row 3
+
+alias chimrc open /home/james/.chimera/chimrc.cxc
+buttonpanel Shortcuts add chimrc command chimrc row 3
+
+
+############################################################
+# 4. Palette library (reference only)
+############################################################
+# Catppuccin latte greys
+# #dce0e8:#e6e9ef:#ccd0da:#bcc0cc:#acb0be:#9ca0b0:#8c8fa1:#7c7f93:#6c6f85:#5c5f77:#4c4f69
+# Temps / Geyser / Earth
+# #009392:#39b185:#9ccb86:#e9e29c:#eeb479:#e88471:#cf597e
+# #008080:#70a494:#b4c8a8:#f6edbd:#edbb8a:#de8a5a:#ca562c
+# #3d5941:#778868:#b5b991:#f6edbd:#edbb8a:#de8a5a:#ca562c
+# Sunset / Magenta / Burg
+# #f3e79b:#fac484:#f8a07e:#eb7f86:#ce6693:#a059a0:#5c53a5
+# #ffc6c4:#f4a3a8:#e38191:#cc607d:#ad466c:#8b3058:#672044
+# #fcde9c:#faa476:#f0746e:#e34f6f:#dc3977:#b9257a:#7c1d6f
+# BluYl / DarkMint / Emrld
+# #f7feae:#b7e6a5:#7ccba2:#46aea0:#089099:#00718b:#045275
+# #d2fbd4:#a5dbc2:#7bbcb0:#559c9e:#3a7c89:#235d72:#123f5a
+# #c4e6c3:#96d2a4:#6dbc90:#4da284:#36877a:#266b6e:#1d4f60
+# Rose Pine Dawn
+# #b4637a:#ea9d34:#d7827e:#286983:#56949f:#907aa9
+# Tab20
+# #1f77b4:#aec7e8:#ff7f0e:#ffbb78:#2ca02c:#98df8a:#d62728:#ff9896:#9467bd:#c5b0d5:#8c564b:#c49c94:#e377c2:#f7b6d2:#7f7f7f:#c7c7c7:#bcbd22:#dbdb8d:#17becf
