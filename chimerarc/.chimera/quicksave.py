@@ -25,7 +25,7 @@ fname = outdir / f"{datetime.now():%Y-%m-%d_%H-%M-%S}_{suffix}.png"
 # high pixelSize = lower res
 # pixelSize 0.02 is very high res
 # pixelSize 0.1 is good for quick saves
-pixelsize = 0.02
+pixelsize = 0.09
 run(
     session,
     f'save "{fname}" pixelSize {pixelsize} transparentBackground true supersample 5',
