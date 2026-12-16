@@ -40,11 +40,11 @@ graphics sel width 3 col black
 #   1. metals/ions + Fe-S clusters as spheres, coordinating Cys shown, black pbonds
 #   2. everything non-protein as chunky spheres (water hidden again)
 #   3. per-ligand overrides (thick sticks + ring fill) - last, so they win.  Add more ligands here.
-alias ligstyle sel $* & @Ni,Fe,Mg; show sel a; style sel sphere; sel $* & :cys; show sel a; col sel byhet; sel $* & pbonds; col sel black; show $* & :SF4; sel $* & @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; sel $* & ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel; sel $* & :HOH; hide sel a; sel $* & :HEC,HEM,FAD,FMN,NAD,NDP,MGD,2MD,T7R,DCQ,MQ9; style sel stick; size sel stickRadius 0.4; style sel ringFill thin; col sel white target f; trans sel 50 target f; sel sel & @Fe; style sel sphere; size sel atomRadius 1.0; select clear
+alias ligstyle sel $* & @Ni,Fe,Mg; show sel a; style sel sphere; sel $* & :cys; show sel a; col sel byhet; sel $* & pbonds; col sel black; show $* & :SF4; sel $* & @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; sel $* & ~protein; show sel a; style sel sphere; size sel atomRadius 1.5; col sel byel; sel $* & :HOH; hide sel a; sel $* & :HEC,HEM,FAD,FMN,NAD,NDP,MGD,2MD,T7R,DCQ,MQ9; style sel stick; size sel stickRadius 0.4; style sel ringFill thin; col sel white target f; trans sel 50 target f; sel sel & @Fe; style sel sphere; size sel atomRadius 1.0; select clear; hide H
 
 # Plain ChimeraX ball-and-stick for ALL ligands/cofactors/ions/Fe-S clusters (used by
 # default_style).  Undoes ligstyle: default radii, stickRadius 0.2, no ring fill.
-alias ligstyle_default sel $* & ~protein & ~solvent; show sel a; style sel ball; size sel atomRadius default; size sel stickRadius 0.2; style sel ringFill off; trans sel 0 target f; col sel byel; sel @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; hide $* & solvent; select clear
+alias ligstyle_default sel $* & ~protein & ~:HOH,WAT,DOD; show sel a; style sel ball; size sel atomRadius default; size sel stickRadius 0.2; style sel ringFill off; trans sel 0 target f; col sel byel; sel $* & Fe; style sel sphere; hide $* & :HOH,WAT,DOD; select clear; hide H
 
 # NOTE: must stay on ONE line; an alias body cannot be wrapped.
 alias restyle lighting soft; sel $* & protein; style sel stick; col sel byhet; hide sel a,s; show sel c; col seq $* polymers target acs palette #89b4fa:#b4befe:#cdd6f4:#f2cdcd:#f5c2e7:#cba6f7:#f38ba8:#eba0ac:#fab387:#f9e2af:#a6e3a1:#94e2d5:#89dceb:#74c7ec; car style $* & helix width 2.4 thickness 1; car style $* & strand width 2.4 thickness 1; car style $* arrowScale 1.5; car style $* & coil thickness 0.8; hide $* & H; hide $* & solvent; ligstyle $*; select clear
