@@ -1,3 +1,4 @@
 # Nvim lazy-lock.json files
 # *.json
 recent.db
+**/__pycache__/
