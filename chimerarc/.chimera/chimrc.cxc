@@ -45,7 +45,7 @@ buttonpanel Shortcuts add ligstyle command "ligstyle #1-1000" row 2
 
 # Plain ChimeraX ball-and-stick for ALL ligands/cofactors/ions/Fe-S clusters (used by
 # default_style).  Undoes ligstyle: default radii, stickRadius 0.2, no ring fill.
-alias ligstyle_default sel $* & ~protein & ~solvent; show sel a; style sel ball; size sel atomRadius default; size sel stickRadius 0.2; style sel ringFill off; trans sel 0 target f; col sel byel; hide $* & solvent; select clear
+alias ligstyle_default sel $* & ~protein & ~solvent; show sel a; style sel ball; size sel atomRadius default; size sel stickRadius 0.2; style sel ringFill off; trans sel 0 target f; col sel byel; sel @Fe,Fe1,Fe2,Fe3,Fe4; style sel sphere; hide $* & solvent; select clear
 buttonpanel Shortcuts add ligstyle_default command "ligstyle_default #1-1000" row 2
 
 # NOTE: must stay on ONE line; an alias body cannot be wrapped.
