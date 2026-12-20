@@ -59,6 +59,7 @@
   "nvim-ts-autotag": { "branch": "main", "commit": "d7220b55e16ed3c04e88086256def5d282429493" },
   "oil.nvim": { "branch": "master", "commit": "a4f13bead0adbae0744ed8b9920144c9852e8a0f" },
   "oldworld": { "branch": "main", "commit": "db072a0bd2c90035fc3a57a73014cb54d3902f1f" },
+  "opencode.nvim": { "branch": "main", "commit": "963e3af7e4ea205891637740ae42f4efa7dbd52b" },
   "otter.nvim": { "branch": "main", "commit": "0c8ee9b6744e499406ae7da7ca75e753a8ee0698" },
   "persistence.nvim": { "branch": "main", "commit": "b20b2a7887bd39c1a356980b45e03250f3dce49c" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
@@ -80,7 +81,6 @@
   "venv-selector.nvim": { "branch": "main", "commit": "cc4bb3975de8835291f9bb45889e96c6b2795fc4" },
   "vim-tmux-navigator": { "branch": "master", "commit": "fb217852efb294a50a10507fc8d53709696b6e23" },
   "volt": { "branch": "main", "commit": "4351c5cd790a0d39491c4d5c75dd62d7db3d3414" },
-  "websocket.nvim": { "branch": "main", "commit": "5bf3935923ef1c81cbf75451138918fd4832c428" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },
   "yanky.nvim": { "branch": "main", "commit": "edcbe0f6d693b9e7860626094f886a2d79cfe63b" },
   "yorumi.nvim": { "branch": "main", "commit": "215c343d965c3a57a545b4035a5ffe6af4cc4827" }
