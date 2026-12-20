@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Save one print-sized, trimmed PNG per open model (via quicksave.py)
+Save one print-sized, trimmed PNG per open model (via save_png.py)
 
 Input:
     - The open ChimeraX models
-    - quicksave.py next to this script
+    - save_png.py next to this script (provides quicksave())
 Output (in OUTDIR):
     - {model_id}_{model_name}.png    one per model (overwritten on re-runs),
                                      sized like `qsave` (PRINT_WIDTH mm at DPI)
@@ -45,24 +45,27 @@ def _load_sibling(stem: str):
     return mod
 
 
-qs = _load_sibling("quicksave")
+qs = _load_sibling("save_png")  # defines quicksave() (the `qsave` command)
 
 # ==============================================================================
 # Loop
 # ==============================================================================
 
 OUTDIR.mkdir(parents=True, exist_ok=True)
-models = session.models.list()
+# top-level models only (#1, #2, ...): submodels such as #1.1 metal
+# coordination bonds are saved with their parent, not as separate images
+models = [m for m in session.models.list() if len(m.id) == 1]
 shown_before = [(m, m.display) for m in models]
 
 try:
     for model in models:
-        model_id = model.id_string  # e.g. "1", "2.1"
+        model_id = model.id_string  # e.g. "1", "2"
         model_name = model.name  # e.g. "GCF_000006945"
 
-        # Hide all models, then show just this one
-        run(session, "hide models", log=False)
-        run(session, f"show #{model_id} models", log=False)
+        # Show just this model: only top-level models are toggled, so each
+        # model's submodels (pseudobonds, labels, ...) keep their own on/off state
+        for m in models:
+            m.display = m is model
 
         # Focus view on this model
         # run(session, f"view #{model_id}")
