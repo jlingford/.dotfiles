@@ -72,6 +72,7 @@ bindkey '^n' history-search-forward
 # Paths
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/.blood/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/Dropbox/Monash/HydDB/plots:$PATH"
 export PATH="$HOME/Documents/structbio_scripts/junk:$PATH"
