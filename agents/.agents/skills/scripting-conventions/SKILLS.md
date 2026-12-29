@@ -1,3 +1,8 @@
+---
+name: scripting-conventions
+description: Preferences for structuring python scripts
+---
+
 # AGENTS.md — Coding & Scripting Guide for `structbio_scripts`
 
 This repository is a collection of standalone structural-bioinformatics and comparative-genomics CLI scripts (AlphaFold3 / OpenFold3 / Boltz / Protenix, GlobDB genomic-context extraction, Spacedust, HMMER, USalign, and publication-quality plotting). Follow these conventions so new and edited scripts match the existing codebase.

@@ -1,6 +1,9 @@
-# HPC Agent Instructions (`hpc_base` on Monash M3)
+---
+name: hpc-conventions
+description: Instructions for how to structure sbatch scripts for the HPC and other info about the HPC
+---
 
-This repository contains SLURM/bash bioinformatics and structural biology scripts, configs, and pipeline docs synced via **git** (`git@github.com:jlingford/hpc_base.git`) between James's local Linux workstation and the **Monash MASSIVE M3** HPC cluster.
+# HPC Agent Instructions (`hpc_base` on Monash M3)
 
 ## 1. Repository Model & Local ↔ M3 Sync
 
